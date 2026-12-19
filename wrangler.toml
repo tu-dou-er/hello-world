@@ -1,0 +1,18 @@
+name = "youku-startpage"
+main = "src/index.js"
+compatibility_date = "2026-12-19"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/youku*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "youku-startpage"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+SITE_TITLE = "Sip · Startpage"

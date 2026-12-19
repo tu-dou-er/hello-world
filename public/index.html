@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1e1e2e"><meta name="description" content="A cozy, customizable startpage">
+  <title>Sip · Startpage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">s.</span><span>SIP<span class="brand-dot">.</span></span></div><div class="top-actions"><span class="day-label" id="dayLabel"></span><a class="settings-link" href="/youku" aria-label="管理设置" title="管理设置">⚙</a></div></header>
+    <section class="hero">
+      <div class="eyebrow" id="dateLine">YOUR SPACE, YOUR PACE</div>
+      <h1 id="greeting">Good day<span class="accent">.</span></h1>
+      <div class="clock-row"><div class="clock" id="clock">--:--</div><div class="clock-meta"><span id="period">LOCAL TIME</span><span id="fullDate"></span></div></div>
+      <form class="search" id="searchForm"><span class="search-icon">⌕</span><input id="searchInput" autocomplete="off" placeholder="Search the web..." aria-label="搜索"><button type="submit" id="engineButton">Google <span>↗</span></button></form>
+      <div class="engine-pills" id="enginePills"></div>
+    </section>
+    <section class="weather-strip" id="weatherStrip"><div class="weather-left"><span class="weather-icon" id="weatherIcon">☀</span><div><strong id="weatherTemp">--°</strong><span id="weatherDesc">Loading weather</span></div></div><div class="weather-location"><span class="location-dot"></span><span id="weatherCity">Weather</span></div></section>
+    <section class="links-area" id="categories"></section>
+    <footer class="footer"><span>MADE FOR YOUR EVERYDAY <span class="accent">✦</span></span><span id="quoteText"></span><span id="footerWeather"></span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body></html>
