@@ -11,7 +11,7 @@ run_worker_first = ["/api/*", "/youku*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "startpage"
-database_id = "__D1_DATABASE_ID__"
+database_id = "REPLACE_AT_DEPLOY_TIME"
 migrations_dir = "migrations"
 
 [vars]

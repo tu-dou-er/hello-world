@@ -6,70 +6,43 @@
 
 ## 部署到 Cloudflare Workers
 
-先将本项目 Fork 到自己的 GitHub 账户，再在 Cloudflare Dashboard 中选择 **Workers & Pages → Create application → Import a repository**，连接你自己的 Fork。部署时使用以下设置：
+本项目使用 Cloudflare Workers + D1。需要先在 Cloudflare 创建 D1 数据库，然后将数据库 ID 配置为构建环境变量；部署脚本会自动生成临时 Wrangler 配置、执行迁移并部署 Worker。无需手动编辑 `wrangler.toml`，也无需在 Worker 设置中重复添加 D1 绑定。
 
-- **Build command**：`npm install`（或保留 Cloudflare 自动检测的安装命令）
-- **Deploy command**：`npm run deploy`
-- **Worker name**：`youku-startpage`（建议与项目配置保持一致）
+### 1. 创建 D1 数据库
 
-### 首次部署前：创建 D1 数据库
+在 Cloudflare Dashboard → **Storage & Databases → D1 SQL Database** 中创建数据库，数据库名称必须为：
 
-这一步只需做一次：
+```text
+startpage
+```
 
-1. 打开 Cloudflare Dashboard → **Storage & databases → D1 SQL Database**。
-2. 创建数据库，名称填写 `youku-startpage`。
-3. 打开刚创建的数据库详情页，复制 **Database ID**。
+创建后复制数据库详情页中的完整 **Database ID**。
 
-### 设置环境变量
+### 2. 配置 Workers Builds 环境变量
 
-在 Cloudflare Workers Builds 的项目设置中，找到 **Environment variables**，添加：
+在 Cloudflare Worker 的 **Settings → Builds → Environment variables**（或构建配置中的环境变量区域）添加：
 
-| 变量名 | 值 |
+| 名称 | 值 |
 |---|---|
-| `D1_DATABASE_ID` | 上一步复制的 D1 Database ID |
+| `D1_DATABASE_ID` | 上一步复制的完整 Database ID |
 
-同时确认 Cloudflare 构建使用的 API Token 有 **Workers Scripts: Edit** 和 **D1: Edit** 权限。`D1_DATABASE_ID` 不是密码，可以作为构建环境变量填写；后台密码请继续使用 Worker Secret。
+请完整复制，不要自行删字符、加连字符或添加引号。该值只用于部署脚本生成临时配置，不会写回仓库。
 
-部署脚本会自动把 `D1_DATABASE_ID` 临时注入 Wrangler 配置，先执行远程 D1 migrations，再部署 Worker。生成的临时配置不会提交到 Git，也不需要手动编辑 `wrangler.toml`。以后更新代码时，正常推送即可自动部署，不需要重新创建数据库或修改 ID。
+### 3. 设置构建和部署命令
 
-首次部署后，在 Worker 的 **Settings → Variables and Secrets** 中添加 `ADMIN_PASSWORD` Secret，再重新部署。不要把后台密码写入 GitHub 仓库或普通环境变量。
+- Worker 名称：`hello-world`
+- Install command：`bun install` 或 `npm install`
+- Deploy command：`npm run deploy`
 
-### 手动部署（备用方式）
+构建使用的 Cloudflare API Token 需要具备 Workers Scripts Edit 和 D1 Edit 权限。
 
-需要：Cloudflare 账户、Node.js 20+、npm，以及已创建的 `youku-startpage` D1 数据库。
+### 4. 后台密码
 
-```bash
-git clone https://github.com/你的用户名/你的仓库名.git
-cd 你的仓库目录
-npm install
-npx wrangler login
-```
+首次部署后，在 Worker 的 **Settings → Variables and Secrets** 中添加 `ADMIN_PASSWORD` Secret，再重新部署。不要把管理密码写入 GitHub 仓库。
 
-在当前终端设置数据库 ID，然后部署：
+### 部署脚本的工作方式
 
-```bash
-# Linux / macOS
-export D1_DATABASE_ID="你的 D1 Database ID"
-npm run deploy
-```
-
-Windows PowerShell：
-
-```powershell
-$env:D1_DATABASE_ID="你的 D1 Database ID"
-npm run deploy
-```
-
-部署脚本会自动执行数据库迁移和 Worker 部署。后台密码可通过以下命令设置：
-
-```bash
-npx wrangler secret put ADMIN_PASSWORD
-```
-
-部署完成后：
-
-- 首页：`https://你的-worker.你的子域名.workers.dev/`
-- 管理后台：`https://你的-worker.你的子域名.workers.dev/youku`
+`npm run deploy` 会读取 `D1_DATABASE_ID`，将其写入临时 `.wrangler.deploy.toml`，先对远程 `startpage` 数据库执行 `migrations/`，再部署 `hello-world`。迁移和部署使用同一份临时配置。无论成功或失败，临时配置都会清理；仓库中的 `wrangler.toml` 不会被修改。
 
 ## 功能
 
@@ -80,68 +53,25 @@ npx wrangler secret put ADMIN_PASSWORD
 - Workers Static Assets 提供静态文件，Worker 处理 API。
 - 天气使用 Open-Meteo 免费接口（不需要 API Key）。
 
-## 手动部署（备用方式）
+## 本地手动部署
 
-需要：Cloudflare 账户、Node.js 20+、npm。
-
-### 1. 下载项目并安装依赖
+需要 Node.js 20+、npm 和已登录 Cloudflare 的 Wrangler。先按上文创建 `startpage` 数据库，并在当前 shell 中设置环境变量 `D1_DATABASE_ID`，再运行：
 
 ```bash
-git clone https://github.com/你的用户名/你的仓库名.git
-cd 你的仓库目录
 npm install
 npx wrangler login
-```
-
-也可以在 GitHub 页面下载 ZIP 后解压，再进入项目目录。
-
-### 2. 创建 D1 数据库
-
-```bash
-npx wrangler d1 create youku-startpage
-```
-
-命令会返回 `database_id`。打开 `wrangler.toml`，将：
-
-```toml
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
-```
-
-替换成实际 ID。数据库名称保持 `youku-startpage`。
-
-### 3. 设置后台密码
-
-```bash
-npx wrangler secret put ADMIN_PASSWORD
-```
-
-按提示输入一个足够长且独立的管理密码。不要把密码写入 `wrangler.toml`、GitHub 或代码文件。
-
-### 4. 部署
-
-```bash
 npm run deploy
 ```
 
-该命令会先把 `migrations/` 中尚未执行的迁移应用到远程 D1，再部署 Worker。无需手动重复初始化数据库。
-
-部署完成后：
-
-- 首页：`https://你的-worker.你的子域名.workers.dev/`
-- 管理后台：`https://你的-worker.你的子域名.workers.dev/youku`
-
-### 5. 绑定自己的域名
-
-Cloudflare Dashboard → Workers & Pages → 选择 Worker → Settings → Domains & Routes → Add → Custom Domain，绑定你的域名或子域名。域名需位于可用的 Cloudflare DNS 区域中。后台路径固定为 `/youku`，无需额外配置路由。
+部署脚本会自动处理临时配置、远程迁移和 Worker 部署。
 
 ## 更新项目
 
-使用 Cloudflare Workers Builds 自动部署时，推送到已连接的生产分支即可触发重新部署；确保构建环境中的 `D1_DATABASE_ID` 变量保持设置。手动部署时：
+使用 GitHub Workers Builds 自动部署时，推送到已连接的生产分支即可触发重新部署；请确保构建环境变量 `D1_DATABASE_ID` 持续存在，部署命令为 `npm run deploy`。本地手动更新时：
 
 ```bash
 git pull
 npm install
-# 确保当前终端已设置 D1_DATABASE_ID
 npm run deploy
 ```
 
@@ -172,6 +102,7 @@ D1 数据不会因 Worker 重新部署而清空。更新数据库结构时，新
 │   ├── admin.css
 │   └── admin.js
 ├── src/index.js
+├── scripts/deploy.mjs
 ├── wrangler.toml
 └── package.json
 ```

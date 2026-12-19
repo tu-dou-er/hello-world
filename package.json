@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "node scripts/deploy.mjs",
-    "db:local": "wrangler d1 migrations apply youku-startpage --local",
-    "db:remote": "wrangler d1 migrations apply youku-startpage --remote"
+    "db:remote": "node scripts/deploy.mjs --migrations-only"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
