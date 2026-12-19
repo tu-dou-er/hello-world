@@ -1,8 +1,26 @@
 # Youku StartPage
 
-基于 Sip-StartPage 的视觉与功能方向制作的 Cloudflare Workers 起始页改造版。首页与管理后台由同一个 Worker 提供，配置保存在 Cloudflare D1；无需常驻服务器。
+基于 [Sip-StartPage](https://github.com/bgibson72/Sip-StartPage) 的视觉与功能方向制作的 Cloudflare Workers 起始页改造版。首页与管理后台由同一个 Worker 提供，配置保存在 Cloudflare D1；无需常驻服务器。
 
-> 上游参考： [bgibson72/Sip-StartPage](https://github.com/bgibson72/Sip-StartPage)（README 声明 MIT License）。本项目保留其“简洁起始页、玻璃质感卡片、分类快捷链接、多主题”的设计方向，前后端代码为本项目实现。若继续合并上游源文件，请同时保留上游版权和许可证声明。
+> 上游参考项目 README 声明 MIT License。本项目保留其简洁起始页、玻璃质感卡片、分类快捷链接和多主题的设计方向；当前版本的前后端代码为本项目实现。若继续合并上游源文件，请同时保留上游版权和许可证声明。
+
+## 一键部署到 Cloudflare
+
+**推荐方式：点击下面的按钮。** Cloudflare 会引导你授权 GitHub、复制项目到自己的 GitHub 账户，并自动创建 Worker 所需的 D1 数据库、配置数据库绑定以及设置持续部署。
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/AadamTaylor/youku-startpage)
+
+> **注意：** 上面的按钮使用预设仓库地址 `AadamTaylor/youku-startpage`。要让按钮真正可用，必须先将本项目上传到该 GitHub 仓库并设为 Public；如果你使用了其他仓库名称，请把按钮链接中的仓库 URL 换成实际的公开仓库地址。当前 ZIP 尚未自动发布到 GitHub。
+
+### 一键部署会做什么？
+
+1. 打开 Cloudflare 的 Deploy to Cloudflare 页面，并授权访问 GitHub。
+2. Cloudflare 将项目复制到你的 GitHub 账户，创建自己的项目仓库。
+3. Cloudflare 根据 `wrangler.toml` 自动创建并绑定 D1 数据库。
+4. 项目的部署命令会先执行 D1 migrations，再部署 Worker。
+5. 部署成功后，Cloudflare 会给出 `workers.dev` 访问地址，并配置 GitHub 后续推送自动部署。
+
+第一次部署仍需要你在 Cloudflare 页面确认账户、Worker 名称及 GitHub 授权。**后台密码不会预设为公开密码**：首次部署后，请在 Worker 的 Settings → Variables and Secrets 中添加 `ADMIN_PASSWORD` Secret，再重新部署。不要把密码写入 GitHub 仓库。
 
 ## 功能
 
@@ -13,14 +31,14 @@
 - Workers Static Assets 提供静态文件，Worker 处理 API。
 - 天气使用 Open-Meteo 免费接口（不需要 API Key）。
 
-## Cloudflare 部署（推荐）
+## 手动部署（备用方式）
 
-需要：Cloudflare 账户、已安装 Node.js 20+、npm。
+需要：Cloudflare 账户、Node.js 20+、npm。
 
 ### 1. 下载项目并安装依赖
 
 ```bash
-git clone https://github.com/你的用户名/youku-startpage.git
+git clone https://github.com/AadamTaylor/youku-startpage.git
 cd youku-startpage
 npm install
 npx wrangler login
@@ -42,13 +60,7 @@ database_id = "REPLACE_WITH_D1_DATABASE_ID"
 
 替换成实际 ID。数据库名称保持 `youku-startpage`。
 
-### 3. 初始化数据库表
-
-```bash
-npx wrangler d1 migrations apply youku-startpage --remote
-```
-
-### 4. 设置后台密码
+### 3. 设置后台密码
 
 ```bash
 npx wrangler secret put ADMIN_PASSWORD
@@ -56,37 +68,26 @@ npx wrangler secret put ADMIN_PASSWORD
 
 按提示输入一个足够长且独立的管理密码。不要把密码写入 `wrangler.toml`、GitHub 或代码文件。
 
-### 5. 本地预览
-
-```bash
-npm run dev
-```
-
-打开终端输出的本地地址：
-
-- 首页：`http://localhost:8787/`
-- 管理后台：`http://localhost:8787/youku`
-
-本地预览时可使用 `.dev.vars` 设置 `ADMIN_PASSWORD=你的测试密码`（该文件已加入 `.gitignore`）。
-
-### 6. 部署
+### 4. 部署
 
 ```bash
 npm run deploy
 ```
 
+该命令会先把 `migrations/` 中尚未执行的迁移应用到远程 D1，再部署 Worker。无需手动重复初始化数据库。
+
 部署完成后：
 
 - 首页：`https://你的-worker.你的子域名.workers.dev/`
-- 后台：`https://你的-worker.你的子域名.workers.dev/youku`
+- 管理后台：`https://你的-worker.你的子域名.workers.dev/youku`
 
-### 7. 绑定自己的域名
+### 5. 绑定自己的域名
 
-Cloudflare Dashboard → Workers & Pages → 选择 `youku-startpage` → Settings → Domains & Routes → Add → Custom Domain，绑定你的域名或子域名。DNS 由 Cloudflare 自动配置（域名需在可用的 Cloudflare DNS 区域中）。
-
-如果希望后台地址是 `https://你的域名/youku`，无需额外配置路由；本项目已内置该路径。
+Cloudflare Dashboard → Workers & Pages → 选择 Worker → Settings → Domains & Routes → Add → Custom Domain，绑定你的域名或子域名。域名需位于可用的 Cloudflare DNS 区域中。后台路径固定为 `/youku`，无需额外配置路由。
 
 ## 更新项目
+
+使用 GitHub 自动部署时，推送到生产分支即可触发重新部署。手动部署时：
 
 ```bash
 git pull
@@ -94,11 +95,11 @@ npm install
 npm run deploy
 ```
 
-D1 数据不会因 Worker 重新部署而清空。更新数据库结构时再执行迁移命令。
+D1 数据不会因 Worker 重新部署而清空。更新数据库结构时，新增迁移文件即可；部署命令会应用尚未执行的迁移。
 
 ## 其他平台
 
-本项目使用 Cloudflare Workers API 和 D1 绑定，不能直接把整个项目上传到普通静态托管服务就获得完整管理后台。若要迁移到 Node.js/VPS/其他平台，需要替换 `src/index.js` 中的 Worker 路由与 D1 数据访问层（例如改用 SQLite/PostgreSQL），`public/` 前端文件可以复用。Cloudflare 是本项目的正式目标平台。
+本项目使用 Cloudflare Workers API 和 D1 绑定，不能直接上传到普通静态托管服务就获得完整管理后台。迁移到 Node.js/VPS/其他平台，需要替换 `src/index.js` 中的 Worker 路由与 D1 数据访问层（例如改用 SQLite/PostgreSQL）；`public/` 前端文件可以复用。Cloudflare 是本项目的正式目标平台。
 
 ## 安全说明
 
