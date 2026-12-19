@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler d1 migrations apply youku-startpage --remote && wrangler deploy",
+    "deploy": "node scripts/deploy.mjs",
     "db:local": "wrangler d1 migrations apply youku-startpage --local",
     "db:remote": "wrangler d1 migrations apply youku-startpage --remote"
   },
