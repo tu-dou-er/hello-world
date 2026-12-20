@@ -1,0 +1,142 @@
+.youku-toolbar{position:sticky;top:0;z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;background:rgba(22,24,34,.94);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px);color:#e8e9f2;font:13px/1.3 system-ui,sans-serif}.youku-toolbar-brand{display:flex;align-items:center;gap:10px;white-space:nowrap}.youku-toolbar-brand b{letter-spacing:.18em;color:#cba6f7}.youku-toolbar-brand span,.youku-save-state{color:#aeb2c4}.youku-toolbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.youku-toolbar button,.youku-module-tools button{border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:7px 10px;background:rgba(255,255,255,.07);color:inherit;cursor:pointer;font:inherit}.youku-toolbar button:hover,.youku-module-tools button:hover{background:rgba(203,166,247,.2)}.youku-toolbar button.publish{background:#9b7bd0;color:#171321;border-color:transparent;font-weight:700}.youku-module-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;margin-bottom:8px;border:1px dashed rgba(203,166,247,.55);border-radius:8px;background:rgba(20,20,30,.76);color:#d8c5f3;font:11px system-ui,sans-serif}.youku-module-tools button{padding:4px 7px;font-size:11px}.youku-admin .link-group{outline:1px dashed rgba(203,166,247,.25);outline-offset:4px}.youku-custom-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:18px 0}.youku-custom-module{min-width:0;padding:12px;border:1px solid rgba(203,166,247,.24);border-radius:14px;background:rgba(40,40,55,.45);color:var(--text-color,#ddd);overflow:hidden}.youku-custom-module .youku-module-content{min-height:20px}.youku-custom-module img{display:block;max-width:100%;height:auto;border-radius:8px}.youku-custom-module iframe{display:block;width:100%;min-height:180px;border:0;background:white;border-radius:8px}.youku-custom-module hr{border:0;border-top:1px solid currentColor;opacity:.5}.custom-spacer{height:80px}.youku-login{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#343047,#15151e 65%);font-family:system-ui,sans-serif;color:#eee}.youku-login-card{width:min(90vw,360px);padding:32px;border:1px solid #ffffff24;border-radius:18px;background:#222230eF;box-shadow:0 24px 80px #0008}.youku-login-mark{font-size:34px;color:#cba6f7;font-weight:800}.youku-login h2{margin:12px 0 4px}.youku-login p,.youku-login small{color:#aaa}.youku-login input,.youku-login button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;border-radius:8px;border:1px solid #ffffff28;background:#151520;color:#fff}.youku-login button{background:#cba6f7;color:#201a2a;font-weight:700;cursor:pointer}.youku-login button:disabled{opacity:.6}@media(max-width:850px){.youku-toolbar{align-items:flex-start;flex-direction:column}.youku-custom-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.youku-toolbar-actions{gap:5px}.youku-toolbar button{padding:6px 8px}.youku-custom-modules{grid-template-columns:1fr}}
+.youku-admin #links-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start}.youku-admin .link-group{grid-column:span 2;min-width:0}.youku-admin .link-group.youku-dragging{opacity:.45}.youku-admin .link-group .youku-module-tools{flex-wrap:wrap}.youku-admin .link-group .youku-module-tools span{margin-left:auto}@media(max-width:900px){.youku-admin #links-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.youku-admin .link-group{grid-column:span 1!important}}@media(max-width:560px){.youku-admin #links-grid{grid-template-columns:1fr!important}}
+.youku-admin .header,.youku-admin .search-row,.youku-admin .footer{position:relative;outline:1px dashed rgba(203,166,247,.22);outline-offset:5px}.youku-block-tools{display:flex;justify-content:flex-end;margin:0 0 7px}.youku-block-tools button{border:1px dashed rgba(203,166,247,.5);border-radius:7px;padding:5px 9px;background:rgba(20,20,30,.78);color:#d8c5f3;font:11px system-ui,sans-serif;cursor:pointer}
+.youku-editor-modal{display:none;position:fixed;inset:0;z-index:100001;align-items:center;justify-content:center;padding:18px;background:rgba(5,6,12,.72);backdrop-filter:blur(8px);font:14px/1.45 system-ui,sans-serif;color:#eee}.youku-editor-modal.open{display:flex}.youku-editor-dialog{width:min(92vw,560px);max-height:88vh;overflow:auto;padding:20px;border:1px solid #ffffff24;border-radius:16px;background:#242432;box-shadow:0 24px 80px #0009}.youku-editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.youku-editor-head b{display:block;font-size:17px}.youku-editor-head small{color:#aaa}.youku-editor-head button{border:0;background:transparent;color:#eee;font-size:26px;cursor:pointer}.youku-editor-dialog form{display:grid;gap:12px}.youku-editor-dialog label{display:grid;gap:6px;color:#c9c7d7}.youku-editor-dialog input,.youku-editor-dialog textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #ffffff24;border-radius:8px;background:#171722;color:#fff;font:inherit}.youku-editor-dialog textarea{resize:vertical;font-family:ui-monospace,monospace}.youku-editor-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.youku-editor-actions button{padding:9px 14px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0b;color:#eee;cursor:pointer}.youku-editor-actions .primary{background:#cba6f7;color:#211a2b;border-color:transparent;font-weight:700}
+/* Extended editor: unified category/custom-module grid and pointer based move/resize. */
+.youku-admin #settings-btn,.youku-admin #settings-fab{display:none!important}
+.youku-admin #links-grid.youku-layout-grid{display:grid!important;grid-template-columns:repeat(var(--youku-admin-columns,12),minmax(0,1fr))!important;align-items:start;gap:18px}
+.youku-admin #youku-custom-modules{display:contents}
+.youku-admin .youku-editable-module{position:relative;min-width:0;box-sizing:border-box}
+.youku-admin .youku-editable-module.youku-locked{outline:2px solid rgba(250,204,21,.55)!important;cursor:not-allowed}
+.youku-admin .youku-editable-module.youku-moving{opacity:.55;outline:2px dashed #cba6f7!important}
+.youku-admin .youku-editable-module.youku-resizing{outline:2px solid #cba6f7!important}
+.youku-admin .youku-module-tools{position:relative;z-index:5;flex-wrap:wrap;cursor:default}
+.youku-admin .youku-module-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.youku-admin .youku-module-tools [data-move],.youku-admin .youku-module-tools [data-resize]{touch-action:none;cursor:grab}
+.youku-admin .youku-module-tools button:disabled{opacity:.35;cursor:not-allowed}
+.youku-admin .youku-custom-module{min-height:44px}
+.youku-admin .youku-custom-module[hidden],.youku-admin .link-group[hidden]{display:none!important}
+.youku-admin .youku-block-tools{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;color:#d8c5f3;font:11px system-ui,sans-serif}
+.youku-toolbar-separator{width:1px;height:24px;background:#ffffff2b;margin:0 3px}
+.youku-toolbar .active{background:#cba6f7!important;color:#211a2b!important}
+.youku-toolbar [data-device]{padding-inline:9px}
+.youku-toolbar .youku-save-state{white-space:nowrap}
+.youku-admin .youku-custom-module iframe{min-height:180px}
+@media(max-width:900px){.youku-admin #links-grid.youku-layout-grid{gap:12px}}
+@media(max-width:620px){.youku-toolbar-actions{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.youku-toolbar{position:sticky}.youku-admin #links-grid.youku-layout-grid{gap:10px}}
+.youku-admin #youku-custom-modules{display:contents}
+.youku-appearance-settings{padding:10px 12px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff06}
+.youku-appearance-settings summary{cursor:pointer;color:#d8c5f3;font-weight:650}
+.youku-style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.youku-editor-dialog input[type=color]{height:40px;padding:3px;cursor:pointer}
+.youku-editor-dialog select{width:100%;padding:10px 12px;border:1px solid #ffffff24;border-radius:8px;background:#171722;color:#fff;font:inherit}
+.youku-editor-dialog input[type=number]{font-variant-numeric:tabular-nums}
+@media(max-width:520px){.youku-style-grid{grid-template-columns:1fr}}
+.youku-admin .youku-editable-module.youku-hidden-module{opacity:.42;outline:1px dashed #f0c674!important}
+.youku-admin .youku-editable-module.youku-hidden-module:after{content:'访客首页中已隐藏';display:block;padding:5px;color:#f0c674;font:11px system-ui,sans-serif}
+.youku-admin .youku-editable-module.youku-hidden-module .youku-module-tools{opacity:1}
+/* Desktop editor can preview narrower device canvases without changing the browser window. */
+.youku-admin[data-youku-device="tablet"] .container{max-width:820px;margin-left:auto;margin-right:auto}
+.youku-admin[data-youku-device="mobile"] .container{max-width:430px;margin-left:auto;margin-right:auto}
+
+/* Per-category appearance controls (admin preview only; values are persisted in category data). */
+.youku-admin .link-group{background:var(--youku-category-bg, var(--glass-bg));color:var(--youku-category-color, inherit);border-radius:var(--youku-category-radius, var(--radius-lg));padding:var(--youku-category-padding, var(--spacing-md))}
+.youku-admin .link-group .links{grid-template-columns:repeat(var(--youku-link-columns, 2),minmax(0,1fr))}
+
+/* True cell-based editor positioning: x/y and width/height are persisted per device. */
+.youku-admin #links-grid.youku-layout-grid{grid-auto-flow:row;grid-auto-rows:108px;position:relative;background-image:linear-gradient(to right,rgba(203,166,247,.055) 1px,transparent 1px);background-size:8.333% 100%;background-position:left top}
+.youku-admin .youku-module-tools [data-move],.youku-admin .youku-module-tools [data-resize],.youku-admin .youku-module-tools [data-vresize]{touch-action:none;user-select:none}
+.youku-admin .youku-module-tools [data-vresize]{cursor:ns-resize}
+.youku-admin .youku-module-tools [data-resize]{cursor:ew-resize}
+.youku-admin .youku-module-tools [data-move]{cursor:move}
+.youku-admin .youku-editable-module.youku-moving{z-index:20;filter:drop-shadow(0 10px 24px rgba(0,0,0,.24))}
+.youku-admin .youku-editable-module.youku-resizing{z-index:15}
+.youku-admin .youku-editable-module{transition:grid-column .08s ease,grid-row .08s ease,outline-color .15s ease}
+@media(max-width:900px){.youku-admin #links-grid.youku-layout-grid{grid-auto-rows:108px}}
+
+.youku-admin[data-youku-device="tablet"] #links-grid.youku-layout-grid{background-size:12.5% 100%}.youku-admin[data-youku-device="mobile"] #links-grid.youku-layout-grid{background-size:25% 100%}
+
+/* Alignment guides appear only while a module is being moved. */
+.youku-admin #links-grid.youku-layout-grid{--youku-grid-gap:18px}
+.youku-admin .youku-alignment-guides{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:visible}
+.youku-admin .youku-alignment-guides i{position:absolute;display:block;pointer-events:none;filter:drop-shadow(0 0 2px rgba(0,0,0,.7))}
+.youku-admin .youku-alignment-guides .youku-guide-vertical{top:0;bottom:0;width:1px;background:#ff6ac1;box-shadow:0 0 0 1px rgba(255,106,193,.18)}
+.youku-admin .youku-alignment-guides .youku-guide-horizontal{left:0;right:0;height:1px;background:#ff6ac1;box-shadow:0 0 0 1px rgba(255,106,193,.18)}
+.youku-admin .youku-module-tools button:focus-visible,.youku-toolbar button:focus-visible{outline:2px solid #ff6ac1;outline-offset:2px}
+.youku-admin .youku-editable-module.youku-moving{will-change:grid-column,grid-row,opacity}
+
+/* Unified module library */
+.youku-library-dialog{width:min(94vw,760px)}
+.youku-library-section{margin:16px 0 20px}
+.youku-library-section h3{margin:0 0 10px;color:#e8ddfa;font-size:13px;letter-spacing:.04em}
+.youku-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.youku-library-grid button{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;align-items:center;gap:2px 10px;min-height:76px;padding:12px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff08;color:#eee;text-align:left;cursor:pointer}
+.youku-library-grid button:hover{border-color:#cba6f7;background:#cba6f716}
+.youku-library-grid button b{grid-row:1/3;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#cba6f722;color:#d9bafa;font-size:19px}
+.youku-library-grid button span{font-weight:650;font-size:13px}
+.youku-library-grid button small{color:#aaa;font-size:10px;line-height:1.35}
+.youku-library-note{margin:8px 0 0;color:#a9a7b5;font-size:11px;line-height:1.6}
+@media(max-width:620px){.youku-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.youku-library-dialog{padding:15px}}
+@media(max-width:390px){.youku-library-grid{grid-template-columns:1fr}}
+/* Keyboard-accessible positioning and clearer drag affordances. */
+.youku-admin .youku-module-tools [data-move]:focus-visible{outline:2px solid #ff6ac1;outline-offset:3px;background:rgba(255,106,193,.16)}
+.youku-admin .youku-module-tools [data-move]:active{cursor:grabbing}
+.youku-admin .youku-editable-module.youku-moving,.youku-admin .youku-editable-module.youku-resizing{transition:none!important}
+.youku-admin .youku-alignment-guides .youku-guide-vertical,.youku-admin .youku-alignment-guides .youku-guide-horizontal{z-index:31}
+.youku-editor-modal.open{overscroll-behavior:contain}
+.youku-editor-dialog [data-close]:focus-visible{outline:2px solid #ff6ac1;outline-offset:3px}
+
+/* Page-level Sip regions are first-class managed modules. */
+.youku-admin .youku-page-module-hidden{opacity:.42;outline:1px dashed #ff6ac1!important}
+.youku-admin .youku-page-module-hidden:after{content:"访客端已隐藏";display:block;position:absolute;right:8px;bottom:8px;padding:3px 7px;border-radius:6px;background:#a32b73;color:#fff;font-size:10px;z-index:25}
+.youku-admin .youku-block-tools{position:relative;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 9px;margin:0 0 8px;border:1px dashed rgba(255,106,193,.55);border-radius:8px;background:rgba(35,25,48,.82);color:#f3d9eb;font:12px/1.4 system-ui,sans-serif}
+.youku-admin .youku-block-tools button{border:1px solid #ffffff35;border-radius:6px;padding:4px 9px;background:#ffffff12;color:inherit;cursor:pointer}
+.youku-page-toggle{display:flex;align-items:center;gap:9px;padding:10px 0}
+/* Page-region appearance controls, mirrored by the published renderer. */
+.youku-admin [data-youku-page-module]{box-sizing:border-box;width:var(--youku-page-width,100%);margin-left:var(--youku-page-left,auto);margin-right:var(--youku-page-right,auto);background-color:var(--youku-page-bg,transparent);border-radius:var(--youku-page-radius,0);padding:var(--youku-page-padding,0);opacity:var(--youku-page-opacity,1)}
+.youku-admin [data-youku-page-module="page:search"],.youku-admin [data-youku-page-module="page:footer"]{--youku-page-left:auto;--youku-page-right:auto}
+
+/* Additional page-region frame controls. */
+.youku-admin [data-youku-page-module]{min-height:var(--youku-page-min-height,0);border:var(--youku-page-border-width,0) solid var(--youku-page-border-color,transparent);box-shadow:var(--youku-page-shadow,none)}
+.youku-admin [data-youku-page-module][style*='--youku-page-shadow: soft']{box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.youku-admin [data-youku-page-module][style*='--youku-page-shadow: medium']{box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.youku-admin [data-youku-page-module][style*='--youku-page-shadow: strong']{box-shadow:0 14px 40px rgba(0,0,0,.32)}
+
+/* Page-level region ordering controls */
+.youku-admin .youku-page-order-tools{display:inline-flex;gap:3px;margin-left:auto}
+.youku-admin .youku-page-order-tools button{min-width:26px;padding:3px 7px;border-radius:6px}
+.youku-admin .youku-block-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+/* Page regions can be reordered directly on the shared page canvas. */
+.youku-admin [data-page-drag]{cursor:grab;touch-action:none;user-select:none}
+.youku-admin .youku-page-dragging{outline:2px solid rgba(203,166,247,.8);outline-offset:7px;opacity:.82}
+.youku-admin [data-page-drag]:active{cursor:grabbing}
+/* Shared position controls for both native Sip categories and custom modules. */
+.youku-grid-position-fields{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff18}
+.youku-grid-position-fields input{width:100%;box-sizing:border-box}
+
+/* Multi-select and batch layout operations for native and custom modules. */
+.youku-admin .youku-editable-module.youku-selected-module{outline:2px solid #ff6ac1!important;outline-offset:5px;box-shadow:0 0 0 4px rgba(255,106,193,.12)}
+.youku-admin [data-select][aria-pressed=true]{background:rgba(255,106,193,.22)!important;border-color:#ff6ac1!important;color:#ffe0f2!important}
+.youku-toolbar .youku-selection-state{padding:5px 8px;border:1px solid #ffffff24;border-radius:7px;color:#e9d8fa;white-space:nowrap}
+.youku-toolbar button:disabled{opacity:.35;cursor:not-allowed}
+
+/* The content region is also a page-level module. Keep its controls out of the
+   category/custom-module grid so the toolbar never consumes a layout cell. */
+.youku-admin #links-grid[data-youku-page-module="page:content"]{position:relative;margin-top:42px}
+.youku-admin #links-grid[data-youku-page-module="page:content"]>.youku-block-tools{position:absolute;left:0;right:0;top:-39px;margin:0;box-sizing:border-box}
+.youku-admin #links-grid[data-youku-page-module="page:content"].youku-page-module-hidden{opacity:.55}
+
+/* Round 24: Youku is the sole settings entry point. Sip's existing setting
+   controls remain as the compatibility-backed control surface until each
+   feature is migrated into its dedicated Youku module. */
+.youku-public #settings-overlay,
+.youku-public #settings-btn,
+.youku-public #settings-fab{display:none!important}
+.youku-admin #settings-btn,.youku-admin #settings-fab{display:none!important}
+.youku-admin #settings-overlay.youku-managed-settings{z-index:100000;backdrop-filter:blur(12px)}
+.youku-admin #settings-overlay.youku-managed-settings .settings-modal{border:1px solid rgba(203,166,247,.35);box-shadow:0 24px 90px rgba(0,0,0,.48)}
+.youku-admin #settings-overlay.youku-managed-settings .settings-header h3{color:#d9bafa;letter-spacing:.01em}
+.youku-admin #settings-overlay.youku-managed-settings .settings-tabs .settings-tab.active{background:rgba(203,166,247,.2);border-color:#cba6f7;color:#f0e5ff}
+.youku-admin #settings-overlay .setting-item:has([data-setting="leftSettings"]){display:none!important}
+.youku-admin .youku-toolbar .youku-global-settings{background:rgba(203,166,247,.18);border-color:rgba(203,166,247,.65);color:#ead8ff;font-weight:700}
+.youku-admin .youku-toolbar .youku-global-settings:hover{background:rgba(203,166,247,.3)}

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="catppuccin" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>startpage</title>
+    <link rel="icon" type="image/x-icon" href="/icons/favicon.ico">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/modules.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Ambient background effects -->
+        <div class="ambient-bg">
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+            <div class="glow glow-3"></div>
+        </div>
+
+        <!-- Header with greeting and time -->
+        <header class="header">
+            <div class="greeting">
+                <span class="icon" id="greeting-icon"><i class="fa-solid fa-sun"></i></span>
+                <span class="greeting-text" id="greeting">Good evening, Bryan</span>
+            </div>
+            <div class="header-right">
+                <div class="datetime">
+                    <span class="time" id="time">00:00</span>
+                    <span class="date" id="date">Thursday, Nov 28</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Settings Modal -->
+        <div class="settings-overlay" id="settings-overlay">
+            <div class="settings-modal">
+                <div class="settings-header">
+                    <h3><i class="fa-solid fa-sliders"></i> YOUKU 全局设置</h3>
+                    <button class="settings-close" id="settings-close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="general">
+                        <i class="fa-solid fa-sliders"></i> 基本设置
+                    </button>
+                    <button class="settings-tab" data-tab="appearance">
+                        <i class="fa-solid fa-paintbrush"></i> 外观主题
+                    </button>
+                    <button class="settings-tab" data-tab="search">
+                        <i class="fa-solid fa-magnifying-glass"></i> 搜索设置
+                    </button>
+                    <button class="settings-tab" data-tab="layout">
+                        <i class="fa-solid fa-table-cells-large"></i> 页面布局
+                    </button>
+                    <button class="settings-tab" data-tab="widgets">
+                        <i class="fa-solid fa-puzzle-piece"></i> 功能组件
+                    </button>
+                    <button class="settings-tab" data-tab="categories">
+                        <i class="fa-solid fa-folder"></i> 分类管理
+                    </button>
+                    <button class="settings-tab" data-tab="links">
+                        <i class="fa-solid fa-link"></i> 链接管理
+                    </button>
+                    <button class="settings-tab" data-tab="help">
+                        <i class="fa-solid fa-circle-question"></i> 帮助与说明
+                    </button>
+                </div>
+
+                <div class="settings-body">
+                    <!-- General Tab -->
+                    <div class="settings-panel active" data-panel="general">
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-user"></i>
+                                <span>Your Name (optional)</span>
+                            </div>
+                            <input type="text" id="setting-name" class="setting-input" placeholder="Enter your name" maxlength="20">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-clock"></i>
+                                <span>Time Format (Click time to toggle)</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="timeFormat" data-value="12">12hr</button>
+                                <button class="toggle-btn" data-setting="timeFormat" data-value="24">24hr</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-stopwatch"></i>
+                                <span>Show Seconds</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="showSeconds" data-value="true"><i class="fa-solid fa-eye"></i> Show</button>
+                                <button class="toggle-btn" data-setting="showSeconds" data-value="false"><i class="fa-solid fa-eye-slash"></i> Hide</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Open Links In</span>
+                            </div>
+                            <div class="setting-toggle" id="link-behavior-toggle">
+                                <button class="toggle-btn" data-setting="linkBehavior" data-value="same">Same Tab</button>
+                                <button class="toggle-btn" data-setting="linkBehavior" data-value="new-tab">New Tab</button>
+                                <button class="toggle-btn" data-setting="linkBehavior" data-value="new-window" id="new-window-btn">New Window</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Language</span>
+                            </div>
+                            <select id="language-select" class="setting-select"></select>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-gear"></i>
+                                <span> Settings Button Placement </span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="leftSettings" data-value="true"><i class="fa-solid fa-arrow-left"></i> Left</button>
+                                <button class="toggle-btn" data-setting="leftSettings" data-value="false">Right <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-keyboard"></i>
+                                <span>Keyboard Shortcuts</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="showKeyboardHints" data-value="true"><i class="fa-solid fa-eye"></i> Show</button>
+                                <button class="toggle-btn" data-setting="showKeyboardHints" data-value="false"><i class="fa-solid fa-eye-slash"></i> Hide</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-keyboard"></i>
+                                <span>Shortcuts Position</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="keyboardHintsPosition" data-value="above"><i class="fa-solid fa-arrow-up"></i> Above Footer</button>
+                                <button class="toggle-btn" data-setting="keyboardHintsPosition" data-value="below"><i class="fa-solid fa-arrow-down"></i> Below Footer</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-copyright"></i>
+                                <span>Developer Credits</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="showCredits" data-value="true"><i class="fa-solid fa-eye"></i> Show</button>
+                                <button class="toggle-btn" data-setting="showCredits" data-value="false"><i class="fa-solid fa-eye-slash"></i> Hide</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-download"></i>
+                                <div>
+                                    <span>Backup & Restore</span>
+                                    <p class="setting-description">Export or import all your settings, categories, and links.</p>
+                                </div>
+                            </div>
+                            <div class="setting-actions">
+                                <button id="backup-button" class="action-btn">
+                                    <i class="fa-solid fa-file-export"></i> Export
+                                </button>
+                                <button id="restore-button" class="action-btn">
+                                    <i class="fa-solid fa-file-import"></i> Import
+                                </button>
+                                <input type="file" id="restore-file-input" accept=".json" class="hidden">
+                            </div>
+                        </div>
+
+                        <div class="setting-item hide-on-mobile">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-bookmark"></i>
+                                <div>
+                                    <span>Import Bookmarks</span>
+                                    <p class="setting-description">Import bookmarks from your browser's HTML bookmark file.</p>
+                                </div>
+                            </div>
+                            <div class="setting-actions">
+                                <button id="import-bookmarks-button" class="action-btn">
+                                    <i class="fa-solid fa-file-import"></i> Import
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Tab -->
+                    <div class="settings-panel" data-panel="appearance">
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-palette"></i>
+                                <span>Color Scheme</span>
+                            </div>
+                            <select id="color-scheme-select" class="setting-select">
+                                <option value="catppuccin">Catppuccin</option>
+                                <option value="nord">Nord</option>
+                                <option value="gruvbox">Gruvbox</option>
+                                <option value="tokyo-night">Tokyo Night</option>
+                                <option value="dracula">Dracula</option>
+                                <option value="solarized">Solarized</option>
+                                <option value="kanagawa">Kanagawa</option>
+                                <option value="ayu">Ayu</option>
+                                <option value="monochrome">Monochrome</option>
+                                <option value="everforest">Everforest</option>
+                                <option value="rose-pine">Rose Pine</option>
+                                <option value="eldritch">Eldritch</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item hidden" id="custom-colors-section">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-droplet"></i>
+                                <span>Custom Colors</span>
+                            </div>
+                            <div class="custom-colors-grid">
+                                <div class="color-input-group">
+                                    <label>Primary</label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="custom-primary" value="#cba6f7">
+                                        <input type="text" class="hex-input" id="custom-primary-hex" value="#cba6f7" maxlength="7">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label>Secondary</label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="custom-secondary" value="#89b4fa">
+                                        <input type="text" class="hex-input" id="custom-secondary-hex" value="#89b4fa" maxlength="7">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label>Accent</label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="custom-accent" value="#94e2d5">
+                                        <input type="text" class="hex-input" id="custom-accent-hex" value="#94e2d5" maxlength="7">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label>Background</label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="custom-background" value="#1e1e2e">
+                                        <input type="text" class="hex-input" id="custom-background-hex" value="#1e1e2e" maxlength="7">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label>Surface</label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="custom-surface" value="#313244">
+                                        <input type="text" class="hex-input" id="custom-surface-hex" value="#313244" maxlength="7">
+                                    </div>
+                                </div>
+                                <div class="color-input-group">
+                                    <label>Text</label>
+                                    <div class="color-picker-wrapper">
+                                        <input type="color" id="custom-text" value="#cdd6f4">
+                                        <input type="text" class="hex-input" id="custom-text-hex" value="#cdd6f4" maxlength="7">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                                <span>Mode</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="theme" data-value="dark"><i class="fa-solid fa-moon"></i> Dark</button>
+                                <button class="toggle-btn" data-setting="theme" data-value="light"><i class="fa-solid fa-sun"></i> Light</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-swatchbook"></i>
+                                <span>Category Colors</span>
+                            </div>
+                            <div class="setting-toggle" id="color-mode-toggle">
+                                <button class="toggle-btn" data-setting="colorMode" data-value="multi"><i class="fa-solid fa-rainbow"></i> Multi</button>
+                                <button class="toggle-btn" data-setting="colorMode" data-value="single"><i class="fa-solid fa-circle"></i> Single</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-font"></i>
+                                <span>Font</span>
+                            </div>
+                            <select id="setting-font" class="setting-select"></select>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-compress"></i>
+                                <span>Layout Density</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="density" data-value="comfy"><i class="fa-solid fa-arrows-left-right"></i> Comfy</button>
+                                <button class="toggle-btn" data-setting="density" data-value="compact"><i class="fa-solid fa-compress-arrows-alt"></i> Compact</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item hide-on-desktop">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                <span>Mobile Icon Mode</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="iconOnlyMode" data-value="false"><i class="fa-solid fa-tag"></i> With Labels</button>
+                                <button class="toggle-btn" data-setting="iconOnlyMode" data-value="true"><i class="fa-solid fa-icons"></i> Icons Only</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-table-columns"></i>
+                                <span>Preferred Columns</span>
+                            </div>
+                            <select id="setting-preferred-columns" class="setting-select">
+                                <option value="auto">Auto</option>
+                                <option value="1">1 Column</option>
+                                <option value="2">2 Columns</option>
+                                <option value="3">3 Columns</option>
+                                <option value="4">4 Columns</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Background Image</span>
+                            </div>
+                            <div class="setting-actions">
+                                <button class="action-btn" id="background-image-btn">
+                                    <i class="fa-solid fa-file-image"></i> Choose Image
+                                </button>
+                                <input type="file" id="background-image-input" accept="image/*" class="hidden">
+                                <button class="action-btn hidden" id="remove-background-btn">
+                                    <i class="fa-solid fa-xmark"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item hidden" id="background-size-section">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-expand"></i>
+                                <span>Background Size</span>
+                            </div>
+                            <select id="background-size-select" class="setting-select">
+                                <option value="cover">Cover (Fill, may crop)</option>
+                                <option value="contain">Contain (Fit, no crop)</option>
+                                <option value="stretch">Stretch (Fill, may distort)</option>
+                                <option value="auto">Original Size</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item hidden" id="background-blur-section">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-droplet-slash"></i>
+                                <span>Background Blur</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="backgroundBlur" data-value="false"><i class="fa-solid fa-xmark"></i> Off</button>
+                                <button class="toggle-btn" data-setting="backgroundBlur" data-value="true"><i class="fa-solid fa-check"></i> On</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item hidden" id="background-preview-section">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-eye"></i>
+                                <span>Preview</span>
+                            </div>
+                            <div class="background-preview-container">
+                                <img id="background-preview" src="" alt="Background preview">
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-tag"></i>
+                                <div>
+                                    <span>Tab Title</span>
+                                    <p class="setting-description">The name shown in the browser tab.</p>
+                                </div>
+                            </div>
+                            <input type="text" id="setting-tab-title" class="setting-input" placeholder="startpage" maxlength="50">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-image"></i>
+                                <div>
+                                    <span>Favicon</span>
+                                    <p class="setting-description">Custom icon shown in the browser tab.</p>
+                                </div>
+                            </div>
+                            <div class="setting-actions">
+                                <button class="action-btn" id="favicon-btn">
+                                    <i class="fa-solid fa-file-image"></i> Choose Image
+                                </button>
+                                <input type="file" id="favicon-input" accept="image/*" class="hidden">
+                                <button class="action-btn hidden" id="reset-favicon-btn">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Tab -->
+                    <div class="settings-panel" data-panel="categories">
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-folder"></i>
+                                <span>Categories</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="showCategories" data-value="true"><i class="fa-solid fa-eye"></i> Show</button>
+                                <button class="toggle-btn" data-setting="showCategories" data-value="false"><i class="fa-solid fa-eye-slash"></i> Hide</button>
+                            </div>
+                        </div>
+                        <p class="panel-description">Add up to 8 categories. Assign an icon with text, or leave the icon field blank for text only.</p>
+                        <div class="categories-list" id="categories-list">
+                            <!-- Categories will be populated dynamically -->
+                        </div>
+                        <button class="add-btn" id="add-category-btn">
+                            <i class="fa-solid fa-plus"></i> Add Category
+                        </button>
+                    </div>
+
+                    <!-- Links Tab -->
+                    <div class="settings-panel" data-panel="links">
+                        <p class="panel-description">Select a category, then add up to 10 links.</p>
+                        <div class="category-selector">
+                            <label for="link-category-select">Category:</label>
+                            <select id="link-category-select" class="setting-select">
+                                <option value="">-- Select a category --</option>
+                            </select>
+                        </div>
+                        <div class="links-list" id="links-list">
+                            <!-- Links will be populated dynamically -->
+                        </div>
+                        <button class="add-btn" id="add-link-btn" disabled>
+                            <i class="fa-solid fa-plus"></i> Add Link
+                        </button>
+                    </div>
+
+                    <!-- Search Tab -->
+                    <div class="settings-panel" data-panel="search">
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search Bar</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="showSearchBar" data-value="true"><i class="fa-solid fa-eye"></i> Show</button>
+                                <button class="toggle-btn" data-setting="showSearchBar" data-value="false"><i class="fa-solid fa-eye-slash"></i> Hide</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item setting-item-vertical">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span>Search Engines</span>
+                            </div>
+                            <div class="search-engine-grid" id="search-engine-options">
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="google" checked>
+                                    <span class="engine-icon"><i class="fa-brands fa-google"></i></span>
+                                    <span>Google</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="duckduckgo" checked>
+                                    <span class="engine-icon"><span class="nf-icon">󰇥</span></span>
+                                    <span>DuckDuckGo</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="github" checked>
+                                    <span class="engine-icon"><i class="fa-brands fa-github"></i></span>
+                                    <span>GitHub</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="git" checked>
+                                    <span class="engine-icon"><i class="fa-brands fa-git-alt"></i></span>
+                                    <span>Git</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="youtube" checked>
+                                    <span class="engine-icon"><i class="fa-brands fa-youtube"></i></span>
+                                    <span>YouTube</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="bing">
+                                    <span class="engine-icon"><i class="fa-brands fa-microsoft"></i></span>
+                                    <span>Bing</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="amazon">
+                                    <span class="engine-icon"><i class="fa-brands fa-amazon"></i></span>
+                                    <span>Amazon</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="wikipedia">
+                                    <span class="engine-icon"><i class="fa-brands fa-wikipedia-w"></i></span>
+                                    <span>Wikipedia</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="archive">
+                                    <span class="engine-icon"><i class="fa-solid fa-box-archive"></i></span>
+                                    <span>Internet Archive</span>
+                                </label>
+                                <label class="engine-checkbox">
+                                    <input type="checkbox" data-engine="kagi">
+                                    <span class="engine-icon"><i class="fa-brands fa-kaggle"></i></span>
+                                    <span>Kagi</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layout Tab -->
+                    <div class="settings-panel" data-panel="layout">
+                        <div class="settings-section-label">
+                            Header
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-align-left"></i>
+                                <span>Left</span>
+                            </div>
+                            <select id="header-left-select" class="setting-select" data-setting="headerLeft">
+                                <option value="blank">Blank</option>
+                                <option value="greeting">Greeting</option>
+                                <option value="time-date">Time & Date</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-align-right"></i>
+                                <span>Right</span>
+                            </div>
+                            <select id="header-right-select" class="setting-select" data-setting="headerRight">
+                                <option value="blank">Blank</option>
+                                <option value="greeting">Greeting</option>
+                                <option value="time-date">Time & Date</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-section-label">
+                            Footer
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-thumbtack"></i>
+                                <span>Pin to Bottom</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="footerPinBottom" data-value="true"><i class="fa-solid"></i>Yes</button>
+                                <button class="toggle-btn" data-setting="footerPinBottom" data-value="false"><i class="fa-solid"></i>No</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item hide-on-mobile">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-align-left"></i>
+                                <span>Left</span>
+                            </div>
+                            <select id="footer-left-select" class="setting-select">
+                                <option value="blank">Blank</option>
+                                <option value="weather">Weather</option>
+                                <option value="forecast">3-Day Forecast</option>
+                                <option value="socials">Social Links</option>
+                                <option value="quotes">Quotes</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-align-center"></i>
+                                <span>Center</span>
+                            </div>
+                            <select id="footer-center-select" class="setting-select">
+                                <option value="blank">Blank</option>
+                                <option value="weather">Weather</option>
+                                <option value="forecast">3-Day Forecast</option>
+                                <option value="socials">Social Links</option>
+                                <option value="quotes">Quotes</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item hide-on-mobile">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-align-right"></i>
+                                <span>Right</span>
+                            </div>
+                            <select id="footer-right-select" class="setting-select">
+                                <option value="blank">Blank</option>
+                                <option value="weather">Weather</option>
+                                <option value="forecast">3-Day Forecast</option>
+                                <option value="socials">Social Links</option>
+                                <option value="quotes">Quotes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Widgets Tab -->
+                    <div class="settings-panel" data-panel="widgets">
+                        <div class="settings-section-label">
+                            <i class="fa-solid fa-cloud-sun"></i> Weather
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-map-marker-alt"></i>
+                                <span>Weather Location</span>
+                            </div>
+                            <input type="text" id="setting-weather-location" class="setting-input" placeholder="Chicago,IL,US">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-key"></i>
+                                <div>
+                                    <span>OpenWeather API Key (<a href="https://openweathermap.org" target="_blank">openweathermap.org</a>)</span>
+                                    <p id="weather-api-status" class="setting-description weather-api-status"></p>
+                                </div>
+                            </div>
+                            <input type="text" id="setting-weather-api-key" class="setting-input" placeholder="Enter key">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-temperature-half"></i>
+                                <span>Temperature</span>
+                            </div>
+                            <div class="setting-toggle">
+                                <button class="toggle-btn" data-setting="tempUnit" data-value="F">°F</button>
+                                <button class="toggle-btn" data-setting="tempUnit" data-value="C">°C</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section-label">
+                            <i class="fa-solid fa-hand-spock"></i> Greetings
+                        </div>
+
+                        <!-- Morning, Afternoon, Evening, Night -->
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <span class="nf-icon">󰖜</span>
+                                <span>Morning</span>
+                            </div>
+                            <input type="text" id="greeting-morning" class="setting-input" placeholder="Good morning">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-sun"></i>
+                                <span>Afternoon</span>
+                            </div>
+                            <input type="text" id="greeting-afternoon" class="setting-input" placeholder="Good afternoon">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <span class="nf-icon">󰖛</span>
+                                <span>Evening</span>
+                            </div>
+                            <input type="text" id="greeting-evening" class="setting-input"  placeholder="Good evening">
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <i class="fa-solid fa-moon"></i>
+                                <span>Night</span>
+                            </div>
+                            <input type="text" id="greeting-night" class="setting-input" placeholder="Good night">
+                        </div>
+
+                        <div class="settings-section-label">
+                            <i class="fa-solid fa-quote-left"></i> Quotes
+                        </div>
+
+                        <div class="setting-item-vertical" id="quotes-settings-section">
+                            <div id="quotes-list"></div>
+                            <button id="add-quote-btn" class="add-btn">
+                                <i class="fa-solid fa-plus"></i> Add Quote
+                            </button>
+                        </div>
+
+                        <div class="settings-section-label">
+                            <i class="fa-solid fa-share-nodes"></i> Social Links
+                        </div>
+
+                        <div class="social-links-list" id="social-links-list">
+                            <!-- Social links will be populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Help Tab -->
+                    <div class="settings-panel" data-panel="help">
+                        <section class="help-section">
+                            <h4><i class="fa-solid fa-icons"></i> Customizing Icons</h4>
+                            <p>This startpage uses <a href="https://fontawesome.com/search?o=r&m=free" target="_blank">Font Awesome</a> icons. You can customize icons for categories and links in Settings.</p>
+                        </section>
+
+                        <section class="help-section">
+                            <h4><i class="fa-solid fa-magnifying-glass"></i> Step 1: Find an Icon</h4>
+                            <ol class="help-steps">
+                                <li>Go to <a href="https://fontawesome.com/search?o=r&m=free" target="_blank">fontawesome.com/search</a></li>
+                                <li>Type a keyword in the search box (e.g., "linux", "music", "cloud")</li>
+                                <li>Click the <strong>"Free"</strong> filter button on the right side to show only free icons</li>
+                                <li>Click on the icon you want to use</li>
+                            </ol>
+                        </section>
+
+                        <section class="help-section">
+                            <h4><i class="fa-solid fa-copy"></i> Step 2: Copy the Icon Code</h4>
+                            <ol class="help-steps">
+                                <li>After clicking an icon, a popup will appear</li>
+                                <li>Look for the HTML code that looks like: <code>&lt;i class="fa-brands fa-linux"&gt;&lt;/i&gt;</code></li>
+                                <li>Copy <strong>only the class value</strong> — the part inside the quotes</li>
+                                <li>For example, copy: <code>fa-brands fa-linux</code></li>
+                            </ol>
+                        </section>
+
+                        <section class="help-section">
+                            <h4><i class="fa-solid fa-paste"></i> Step 3: Use in Settings</h4>
+                            <ol class="help-steps">
+                                <li>Open Settings <i class="fa-solid fa-gear"></i> and go to the Categories or Links tab</li>
+                                <li>Paste the icon code into the icon field (the first input box)</li>
+                                <li>You'll see a live preview of your icon appear</li>
+                            </ol>
+                        </section>
+
+                        <section class="help-section">
+                            <h4><i class="fa-solid fa-lightbulb"></i> Examples</h4>
+                            <ul class="icon-examples">
+                                <li><code>fa-solid fa-code</code> → <i class="fa-solid fa-code"></i> (solid style)</li>
+                                <li><code>fa-brands fa-github</code> → <i class="fa-brands fa-github"></i> (brand logo)</li>
+                                <li><code>fa-solid fa-gamepad</code> → <i class="fa-solid fa-gamepad"></i></li>
+                                <li><code>fa-brands fa-spotify</code> → <i class="fa-brands fa-spotify"></i></li>
+                            </ul>
+                            <p class="help-tip"><strong>Tip:</strong> Use <code>fa-solid</code> for general icons or <code>fa-brands</code> for company/brand logos.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookmark Import Wizard Modal -->
+        <div class="import-wizard-overlay" id="import-wizard-overlay">
+            <div class="import-wizard-modal">
+                <div class="import-wizard-header">
+                    <h3><i class="fa-solid fa-bookmark"></i> Import Bookmarks</h3>
+                    <button class="import-wizard-close" id="import-wizard-close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="import-wizard-body">
+                    <!-- Step 1: File Upload -->
+                    <div class="import-step" id="import-step-upload">
+                        <div class="import-step-content">
+                            <div class="upload-area" id="upload-area">
+                                <i class="fa-solid fa-file-arrow-up"></i>
+                                <h4>Select Bookmark File</h4>
+                                <p>Choose an HTML bookmark file exported from your browser</p>
+                                <button class="action-btn upload-btn" id="select-bookmark-file">
+                                    <i class="fa-solid fa-folder-open"></i> Browse Files
+                                </button>
+                                <input type="file" id="bookmark-file-input" accept=".html,.htm" class="hidden">
+                                <p class="file-hint">Supported: Chrome, Firefox, Edge, Safari bookmark exports</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Preview & Selection -->
+                    <div class="import-step hidden" id="import-step-preview">
+                        <div class="import-step-content">
+                            <div class="import-header">
+                                <h4>Select Bookmarks to Import</h4>
+                                <p>Found <span id="bookmark-count">0</span> bookmarks in <span id="category-count">0</span> categories</p>
+                                <div class="import-actions">
+                                    <button class="btn-secondary" id="select-all-btn">
+                                        <i class="fa-solid fa-check-double"></i> Select All
+                                    </button>
+                                    <button class="btn-secondary" id="deselect-all-btn">
+                                        <i class="fa-solid fa-square"></i> Deselect All
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="import-preview" id="import-preview">
+                                <!-- Categories and bookmarks will be rendered here -->
+                            </div>
+
+                            <div class="import-footer">
+                                <button class="btn-secondary" id="back-to-upload">
+                                    <i class="fa-solid fa-arrow-left"></i> Back
+                                </button>
+                                <button class="btn-primary" id="import-selected-btn">
+                                    <i class="fa-solid fa-file-import"></i> Import Selected
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-row">
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" id="search" placeholder="Search the web..." autocomplete="off" autofocus>
+                    <div class="search-engines">
+                        <button class="engine active" data-engine="google" title="Google"><i class="fa-brands fa-google"></i></button>
+                        <button class="engine" data-engine="duckduckgo" title="DuckDuckGo"><span class="nf-icon">󰇥</span></button>
+                        <button class="engine" data-engine="github" title="GitHub"><i class="fa-brands fa-github"></i></button>
+                        <button class="engine" data-engine="youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="toolbar-btns">
+                <button class="toolbar-btn" id="settings-btn" title="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Links Grid -->
+        <main class="links-grid" id="links-grid">
+            <!-- Categories and links will be populated dynamically -->
+        </main>
+
+        <!-- Footer Widget -->
+        <footer class="footer">
+            <div class="widget weather-widget">
+                <span class="widget-icon"><i class="fa-solid fa-cloud-sun"></i></span>
+                <span class="widget-text" id="weather">Loading...</span>
+            </div>
+            <div class="widget quote-widget">
+                <span class="widget-icon"><i class="fa-solid fa-quote-left"></i></span>
+                <span class="widget-text" id="quote">"The only way to do great work is to love what you do."</span>
+            </div>
+        </footer>
+
+        <!-- Keyboard Hints -->
+        <div class="keyboard-hints">
+            <span class="hint"><kbd>/</kbd> Search</span>
+            <span class="hint"><kbd>1-9</kbd> Engine</span>
+            <span class="hint"><kbd>Esc</kbd> Clear</span>
+        </div>
+
+        <!-- Developer Credits -->
+        <div class="developer-credits">
+            <div class="credits-content">
+                <span class="credits-text">© 2026 Vegvisir Design - MIT License</span>
+            </div>
+        </div>
+
+        <!-- Settings FAB for mobile -->
+        <button class="settings-fab" id="settings-fab" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+    </div>
+
+    <script src="/bootstrap.js"></script>
+</body>
+</html>

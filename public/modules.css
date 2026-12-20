@@ -1,0 +1,23 @@
+.youku-custom-modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-lg,18px);margin:18px 0}.youku-custom-module{min-width:0;padding:14px;border:1px solid rgba(203,166,247,.22);border-radius:14px;background:rgba(40,40,55,.35);color:var(--text,#ddd);overflow:hidden}.youku-custom-module img{display:block;max-width:100%;height:auto;border-radius:8px}.youku-custom-module iframe{display:block;width:100%;min-height:180px;border:0;background:white;border-radius:8px}.youku-custom-module hr{border:0;border-top:1px solid currentColor;opacity:.5}.custom-spacer{height:80px}.custom-module-title{margin:0 0 10px;font-size:1rem;font-weight:600}.custom-text{white-space:normal;overflow-wrap:anywhere}@media(max-width:850px){.youku-custom-modules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.youku-custom-modules{grid-template-columns:1fr}}
+
+.youku-category-layout{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:900px){.youku-category-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:560px){.youku-category-layout{grid-template-columns:1fr!important}.youku-category-layout .link-group{grid-column:span 1!important}}
+/* Published visual layouts are stored separately for desktop, tablet and mobile. */
+#links-grid.youku-published-layout{display:grid!important;grid-template-columns:repeat(var(--youku-published-columns,12),minmax(0,1fr))!important;align-items:start;gap:var(--spacing-lg,18px);grid-auto-rows:108px}
+#links-grid.youku-published-layout #youku-custom-modules{display:contents}
+#links-grid.youku-published-layout .youku-custom-module{min-width:0}
+#links-grid .youku-custom-module{margin:0;box-sizing:border-box;min-width:0}
+/* The /youku login is rendered before the editor bundle is authenticated/loaded. */
+.youku-login{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:radial-gradient(circle at 50% 35%,#343047,#15151e 65%);font-family:system-ui,sans-serif;color:#eee}
+.youku-login form{width:min(90vw,360px)}
+.youku-login-card{width:100%;box-sizing:border-box;padding:32px;border:1px solid #ffffff24;border-radius:18px;background:#222230ef;box-shadow:0 24px 80px #0008}
+.youku-login-mark{font-size:34px;color:#cba6f7;font-weight:800}
+.youku-login h2{margin:12px 0 4px}
+.youku-login p,.youku-login small{color:#aaa}
+.youku-login input,.youku-login button{box-sizing:border-box;width:100%;padding:12px;margin-top:12px;border-radius:8px;border:1px solid #ffffff28;background:#151520;color:#fff}
+.youku-login button{background:#cba6f7;color:#201a2a;font-weight:700;cursor:pointer}
+.youku-login button:disabled{opacity:.6}
+
+/* Public mode has no settings entry points; all configuration is administered at /youku. */
+.youku-public #settings-overlay,
+.youku-public #settings-btn,
+.youku-public #settings-fab{display:none!important}
