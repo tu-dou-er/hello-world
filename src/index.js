@@ -35,4 +35,25 @@ if(request.method==="GET"&&u.pathname==="/api/admin/state")return json(await rea
 if(request.method==="PUT"&&u.pathname==="/api/admin/state"){let body;try{body=await request.json()}catch{return json({error:"无效 JSON"},400)}const state=validState(body);const text=JSON.stringify(state);if(text.length>1800000)return json({error:"配置过大，请移除过大的背景图片后再保存。"},413);await env.DB.prepare("UPDATE app_state SET draft_json=?1,updated_at=CURRENT_TIMESTAMP WHERE id=1").bind(text).run();return json({ok:true,bytes:text.length});}
 if(request.method==="POST"&&u.pathname==="/api/admin/publish"){await env.DB.prepare("UPDATE app_state SET published_json=draft_json,published_at=CURRENT_TIMESTAMP WHERE id=1").run();return json({ok:true});}}
 return json({error:"Not found"},404);}
-export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname.startsWith("/api/"))return api(request,env);if(u.pathname==="/youku"||u.pathname==="/youku/")return env.ASSETS.fetch(new Request(new URL("/index.html",u.origin),request));return env.ASSETS.fetch(request);}};
+export default {
+ async fetch(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/api/")) return api(request, env);
+  if (/^\/youku(?:\/.*)?$/.test(url.pathname)) {
+   const assetUrl = new URL("/index.html", url.origin);
+   const assetRequest = new Request(assetUrl.toString(), {
+    method: request.method === "HEAD" ? "HEAD" : "GET",
+    headers: request.headers
+   });
+   const response = await env.ASSETS.fetch(assetRequest);
+   if (response.status === 404) {
+    return new Response("管理页面资源未找到，请检查 Static Assets 部署。", {
+     status: 503,
+     headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
+    });
+   }
+   return response;
+  }
+  return env.ASSETS.fetch(request);
+ }
+};

@@ -5,7 +5,7 @@
 ## 页面
 
 - `/`：访客首页，只读取 D1 中已发布的数据，不显示 Youku 管理工具。
-- `/youku`：管理入口。登录后加载同一套 Sip 首页和原版设置，再叠加可视化编辑工具。
+- `/youku`：管理入口（支持 `/youku`、`/youku/` 及其子路径）。未登录显示管理员密码页；登录后加载同一套 Sip 首页与 Youku 可视化编辑工具。
 
 ## 编辑器能力
 
@@ -210,3 +210,11 @@ npm run deploy
 - Existing Sip settings controls and handlers are intentionally retained as the compatibility layer so the first takeover step does not discard original capabilities. These controls are now opened from Youku management rather than the original Sip gear/FAB.
 - The legacy `:settings` command now routes through the Youku settings event.
 - This is the first visible takeover milestone, not a claim that every original setting has already been migrated to a purpose-built Youku control. The remaining feature-by-feature migration and browser regression work are still required.
+
+### 第二十五轮：管理入口路由修复
+
+- Worker 对 `/youku`、`/youku/` 以及 `/youku/...` 统一返回首页应用壳，同时保留浏览器中的管理 URL。
+- 管理端启动器使用统一路径匹配，并显式使用 same-origin 凭据请求，确保会话 Cookie 可用于管理 API。
+- 管理 API 异常会显示非登录类接口故障提示，便于区分密码未登录与后端不可用。
+- 从首页 HTML 中移除原版齿轮入口和移动端 FAB；全局设置只通过 `/youku` 编辑工具栏的「全局设置」打开。
+- 未更改 D1 数据库名称、binding、迁移结构、部署命令或已有数据库数据。
